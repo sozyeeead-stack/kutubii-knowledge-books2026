@@ -1,0 +1,3268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitabi Premium - المنصة التعليمية الأولى عالمياً</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Amiri:wght@400;700&family=Almarai:wght@300;400;500;600;700;800&family=Tajawal:wght@300;400;500;600;700;800&family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           PREMIUM COLOR SYSTEM - World Class Design
+           ============================================ */
+        :root {
+            /* Primary Premium Palette - Midnight & Gold */
+            --primary-dark: #0F172A;
+            --primary: #1E293B;
+            --primary-light: #334155;
+            
+            /* Brand Accent - Sky Blue */
+            --accent: #0EA5E9;
+            --accent-light: #38BDF8;
+            --accent-dark: #0284C7;
+            
+            /* Premium Gold - Luxury Touch */
+            --gold: #D97706;
+            --gold-light: #FBBF24;
+            --gold-dark: #B45309;
+            
+            /* Success & Status */
+            --success: #10B981;
+            --success-light: #34D399;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            
+            /* Background System */
+            --bg-main: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --bg-surface: #F1F5F9;
+            --bg-dark: #020617;
+            
+            /* Text System */
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --text-muted: #94A3B8;
+            --text-light: #CBD5E1;
+            --text-inverse: #FFFFFF;
+            
+            /* Borders */
+            --border-light: #E2E8F0;
+            --border: #CBD5E1;
+            --border-dark: #94A3B8;
+            
+            /* Shadows - Premium Depth */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --shadow-glow: 0 0 40px rgba(14, 165, 233, 0.15);
+            
+            /* Premium Gradients */
+            --gradient-primary: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            --gradient-accent: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            --gradient-gold: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 50%, var(--gold-light) 100%);
+            --gradient-premium: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--accent) 100%);
+            --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%);
+            
+            /* Border Radius */
+            --radius-sm: 6px;
+            --radius: 10px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+            
+            /* Spacing System */
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-2xl: 48px;
+            --space-3xl: 64px;
+            
+            /* Transitions */
+            --transition-fast: 150ms ease;
+            --transition: 300ms ease;
+            --transition-slow: 500ms ease;
+            
+            /* Z-Index Layers */
+            --z-dropdown: 1000;
+            --z-sticky: 1020;
+            --z-fixed: 1030;
+            --z-modal-backdrop: 1040;
+            --z-modal: 1050;
+            --z-popover: 1060;
+            --z-tooltip: 1070;
+        }
+
+        /* ============================================
+           GLOBAL RESET & BASE STYLES
+           ============================================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans Arabic', 'Cairo', 'Tajawal', sans-serif;
+            background: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Premium Background Animation */
+        .premium-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(ellipse at 0% 0%, rgba(14, 165, 233, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 100% 0%, rgba(217, 119, 6, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 100%, rgba(14, 165, 233, 0.05) 0%, transparent 50%),
+                linear-gradient(180deg, var(--bg-main) 0%, #F1F5F9 100%);
+        }
+
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: float 25s ease-in-out infinite;
+        }
+
+        .shape:nth-child(1) {
+            width: 800px;
+            height: 800px;
+            background: var(--accent);
+            top: -400px;
+            right: -200px;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            width: 600px;
+            height: 600px;
+            background: var(--gold);
+            bottom: -300px;
+            left: -200px;
+            animation-delay: -8s;
+        }
+
+        .shape:nth-child(3) {
+            width: 400px;
+            height: 400px;
+            background: var(--accent-light);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -16s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(50px, -50px) scale(1.05); }
+            50% { transform: translate(-30px, 30px) scale(0.95); }
+            75% { transform: translate(40px, 20px) scale(1.02); }
+        }
+
+        /* ============================================
+           TYPOGRAPHY SYSTEM
+           ============================================ */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.3;
+            color: var(--text-primary);
+        }
+
+        h1 { font-size: 3rem; letter-spacing: -0.02em; }
+        h2 { font-size: 2.25rem; letter-spacing: -0.01em; }
+        h3 { font-size: 1.75rem; }
+        h4 { font-size: 1.375rem; }
+        h5 { font-size: 1.125rem; }
+        h6 { font-size: 1rem; }
+
+        .text-premium { font-family: 'Amiri', serif; }
+        .text-modern { font-family: 'IBM Plex Sans Arabic', sans-serif; }
+        .text-friendly { font-family: 'Almarai', sans-serif; }
+        .text-bold { font-weight: 800; }
+        .text-medium { font-weight: 500; }
+        .text-light { font-weight: 300; }
+
+        /* ============================================
+           BUTTON SYSTEM - Premium
+           ============================================ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+            padding: var(--space-md) var(--space-xl);
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all var(--transition);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: var(--gradient-accent);
+            color: white;
+            box-shadow: 0 4px 14px rgba(14, 165, 233, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(14, 165, 233, 0.5);
+        }
+
+        .btn-secondary {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-gold {
+            background: var(--gradient-gold);
+            color: white;
+            box-shadow: 0 4px 14px rgba(217, 119, 6, 0.4);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(217, 119, 6, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--border);
+            color: var(--text-primary);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(14, 165, 233, 0.05);
+        }
+
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: var(--text-primary);
+        }
+
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 1);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-lg {
+            padding: var(--space-lg) var(--space-2xl);
+            font-size: 1.1rem;
+        }
+
+        .btn-sm {
+            padding: var(--space-sm) var(--space-md);
+            font-size: 0.85rem;
+        }
+
+        .btn-icon {
+            width: 48px;
+            height: 48px;
+            padding: 0;
+            border-radius: var(--radius-full);
+        }
+
+        .btn-icon.btn-sm {
+            width: 40px;
+            height: 40px;
+        }
+
+        /* ============================================
+           CARD SYSTEM - Premium Glass Effect
+           ============================================ */
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-light);
+            transition: all var(--transition);
+            overflow: hidden;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+
+        .card-premium {
+            background: var(--gradient-glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .card-header {
+            padding: var(--space-lg);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .card-body {
+            padding: var(--space-lg);
+        }
+
+        .card-footer {
+            padding: var(--space-md) var(--space-lg);
+            background: var(--bg-surface);
+            border-top: 1px solid var(--border-light);
+        }
+
+        /* ============================================
+           LOADING SCREEN - Premium
+           ============================================ */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loading-logo {
+            width: 120px;
+            height: 120px;
+            background: var(--gradient-premium);
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: white;
+            box-shadow: var(--shadow-xl), 0 0 60px rgba(14, 165, 233, 0.3);
+            margin-bottom: var(--space-xl);
+            animation: logoPulse 2s ease-in-out infinite, logoFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes logoPulse {
+            0%, 100% { box-shadow: var(--shadow-xl), 0 0 60px rgba(14, 165, 233, 0.3); }
+            50% { box-shadow: var(--shadow-xl), 0 0 80px rgba(14, 165, 233, 0.5); }
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid var(--border-light);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            margin-top: var(--space-lg);
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .loading-progress {
+            width: 200px;
+            height: 4px;
+            background: var(--border-light);
+            border-radius: var(--radius-full);
+            margin-top: var(--space-md);
+            overflow: hidden;
+        }
+
+        .loading-progress-bar {
+            height: 100%;
+            background: var(--gradient-accent);
+            border-radius: var(--radius-full);
+            animation: progressFill 2s ease-in-out infinite;
+        }
+
+        @keyframes progressFill {
+            0% { width: 0%; }
+            50% { width: 70%; }
+            100% { width: 100%; }
+        }
+
+        /* ============================================
+           WELCOME SCREEN - Premium Hero
+           ============================================ */
+        .welcome-screen {
+            display: none;
+            min-height: 100vh;
+            padding: var(--space-2xl);
+        }
+
+        .welcome-screen.active {
+            display: block;
+        }
+
+        .welcome-hero {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .welcome-header {
+            text-align: center;
+            margin-bottom: var(--space-3xl);
+            padding: var(--space-3xl) var(--space-xl);
+        }
+
+        .welcome-logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100px;
+            height: 100px;
+            background: var(--gradient-premium);
+            border-radius: var(--radius-xl);
+            font-size: 3rem;
+            color: white;
+            box-shadow: var(--shadow-lg), 0 0 40px rgba(14, 165, 233, 0.3);
+            margin-bottom: var(--space-lg);
+        }
+
+        .welcome-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: var(--space-md);
+            background: var(--gradient-premium);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .welcome-subtitle {
+            font-size: 1.4rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Leadership Section - Premium Cards */
+        .leadership-section {
+            margin-bottom: var(--space-3xl);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-md);
+            margin-bottom: var(--space-2xl);
+        }
+
+        .section-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-accent);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            box-shadow: 0 8px 25px rgba(14, 165, 233, 0.3);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .leaders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: var(--space-xl);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .leader-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            padding: var(--space-xl);
+            text-align: center;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow);
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .leader-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-gold);
+            transform: scaleX(0);
+            transition: transform var(--transition);
+        }
+
+        .leader-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .leader-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .leader-avatar {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto var(--space-lg);
+            background: var(--gradient-premium);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            box-shadow: 0 10px 30px rgba(14, 165, 233, 0.25);
+            transition: transform var(--transition);
+        }
+
+        .leader-card:hover .leader-avatar {
+            transform: scale(1.05);
+        }
+
+        .leader-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: var(--space-sm);
+            color: var(--text-primary);
+        }
+
+        .leader-role {
+            display: inline-block;
+            padding: var(--space-xs) var(--space-md);
+            background: linear-gradient(135deg, rgba(217, 119, 6, 0.1), rgba(251, 191, 36, 0.15));
+            color: var(--gold-dark);
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: var(--radius-full);
+        }
+
+        /* Mode Selection - Premium Cards */
+        .mode-section {
+            margin-top: var(--space-3xl);
+        }
+
+        .mode-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: var(--space-xl);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .mode-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            text-align: center;
+            cursor: pointer;
+            border: 2px solid var(--border-light);
+            box-shadow: var(--shadow);
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mode-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            transform: scaleX(0);
+            transition: transform var(--transition);
+        }
+
+        .mode-card.teacher::before {
+            background: var(--gradient-accent);
+        }
+
+        .mode-card.student::before {
+            background: var(--gradient-gold);
+        }
+
+        .mode-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .mode-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .mode-card.teacher:hover {
+            border-color: var(--accent);
+        }
+
+        .mode-card.student:hover {
+            border-color: var(--gold);
+        }
+
+        .mode-icon {
+            width: 130px;
+            height: 130px;
+            margin: 0 auto var(--space-xl);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            transition: transform var(--transition);
+        }
+
+        .mode-card:hover .mode-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .mode-card.teacher .mode-icon {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(56, 189, 248, 0.15));
+            color: var(--accent);
+            box-shadow: 0 15px 40px rgba(14, 165, 233, 0.2);
+        }
+
+        .mode-card.student .mode-icon {
+            background: linear-gradient(135deg, rgba(217, 119, 6, 0.1), rgba(251, 191, 36, 0.15));
+            color: var(--gold);
+            box-shadow: 0 15px 40px rgba(217, 119, 6, 0.2);
+        }
+
+        .mode-name {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: var(--space-md);
+            color: var(--text-primary);
+        }
+
+        .mode-desc {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .mode-features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: var(--space-sm);
+            margin-top: var(--space-lg);
+        }
+
+        .mode-feature {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            padding: var(--space-xs) var(--space-md);
+            background: var(--bg-surface);
+            border-radius: var(--radius-full);
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .mode-feature i {
+            color: var(--accent);
+        }
+
+        /* ============================================
+           APP HEADER - Premium Navigation
+           ============================================ */
+        .app-header {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light);
+            padding: var(--space-md) var(--space-xl);
+            position: sticky;
+            top: 0;
+            z-index: var(--z-sticky);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .app-header.active {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xl);
+        }
+
+        .app-logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: transform var(--transition);
+        }
+
+        .app-logo:hover {
+            transform: scale(1.02);
+        }
+
+        .app-logo i {
+            font-size: 1.8rem;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .breadcrumb i {
+            font-size: 0.7rem;
+        }
+
+        .breadcrumb-current {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .header-center {
+            display: flex;
+            align-items: center;
+            gap: var(--space-lg);
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-full);
+            padding: var(--space-sm) var(--space-md);
+            width: 350px;
+            transition: all var(--transition);
+        }
+
+        .search-box:focus-within {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            background: none;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            outline: none;
+        }
+
+        .search-box input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-box i {
+            color: var(--text-muted);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .header-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-full);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition);
+            color: var(--text-secondary);
+            position: relative;
+        }
+
+        .header-btn:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .header-btn .badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            width: 20px;
+            height: 20px;
+            background: var(--danger);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* XP & Progress Bar */
+        .xp-bar {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: var(--space-sm) var(--space-md);
+        }
+
+        .xp-avatar {
+            width: 42px;
+            height: 42px;
+            background: var(--gradient-premium);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: white;
+        }
+
+        .xp-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .xp-level {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .xp-progress {
+            width: 100px;
+            height: 6px;
+            background: var(--border-light);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            margin-top: 4px;
+        }
+
+        .xp-progress-bar {
+            height: 100%;
+            background: var(--gradient-accent);
+            border-radius: var(--radius-full);
+            transition: width var(--transition);
+        }
+
+        .xp-points {
+            font-weight: 700;
+            color: var(--gold);
+            font-size: 0.95rem;
+        }
+
+        /* User Profile Dropdown */
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            cursor: pointer;
+            padding: var(--space-xs) var(--space-md);
+            border-radius: var(--radius-lg);
+            transition: all var(--transition);
+        }
+
+        .user-profile:hover {
+            background: var(--bg-surface);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-gold);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .user-role {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* ============================================
+           APP LAYOUT - Main Content Area
+           ============================================ */
+        .app-layout {
+            display: none;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: var(--space-xl);
+            gap: var(--space-xl);
+            min-height: calc(100vh - 80px);
+        }
+
+        .app-layout.active {
+            display: grid;
+            grid-template-columns: 300px 1fr 350px;
+        }
+
+        /* ============================================
+           SIDEBAR - Teacher Tools
+           ============================================ */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-lg);
+            max-height: calc(100vh - 120px);
+            overflow-y: auto;
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 3px;
+        }
+
+        .tool-section {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow);
+        }
+
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: var(--space-md);
+            padding-bottom: var(--space-sm);
+            border-bottom: 2px solid var(--border-light);
+        }
+
+        .section-label i {
+            color: var(--accent);
+        }
+
+        /* Tool Buttons with Icons */
+        .tool-btn {
+            width: 100%;
+            padding: var(--space-md);
+            border: none;
+            border-radius: var(--radius);
+            background: var(--bg-surface);
+            cursor: pointer;
+            transition: all var(--transition);
+            margin-bottom: var(--space-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            text-align: right;
+        }
+
+        .tool-btn:hover {
+            background: var(--gradient-accent);
+            color: white;
+            transform: translateX(-5px);
+            box-shadow: 0 5px 15px rgba(14, 165, 233, 0.3);
+        }
+
+        .tool-btn i {
+            width: 24px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .tool-btn .tool-badge {
+            margin-right: auto;
+            padding: 2px 8px;
+            background: var(--accent);
+            color: white;
+            font-size: 0.7rem;
+            border-radius: var(--radius-full);
+            font-weight: 700;
+        }
+
+        /* Content Type Icons - Special Design */
+        .content-types {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-sm);
+        }
+
+        .content-type-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-xs);
+            padding: var(--space-md);
+            background: var(--bg-surface);
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all var(--transition);
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .content-type-btn:hover {
+            border-color: var(--accent);
+            background: rgba(14, 165, 233, 0.05);
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .content-type-btn.active {
+            border-color: var(--accent);
+            background: rgba(14, 165, 233, 0.1);
+            color: var(--accent);
+        }
+
+        .content-type-btn i {
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+        }
+
+        /* Course Tree */
+        .course-tree {
+            margin-top: var(--space-sm);
+        }
+
+        .tree-item {
+            margin-bottom: var(--space-xs);
+        }
+
+        .tree-chapter {
+            background: var(--gradient-primary);
+            color: white;
+            padding: var(--space-md);
+            border-radius: var(--radius);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all var(--transition);
+        }
+
+        .tree-chapter:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 5px 15px rgba(15, 23, 42, 0.3);
+        }
+
+        .tree-chapter i.fa-chevron-down {
+            margin-right: auto;
+            transition: transform var(--transition);
+            font-size: 0.75rem;
+        }
+
+        .tree-chapter.collapsed i.fa-chevron-down {
+            transform: rotate(-90deg);
+        }
+
+        .tree-lessons {
+            margin-top: var(--space-sm);
+            padding-right: var(--space-md);
+            display: none;
+        }
+
+        .tree-lessons.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tree-lesson {
+            background: var(--bg-surface);
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-size: 0.85rem;
+            transition: all var(--transition);
+            margin-bottom: 4px;
+            border: 2px solid transparent;
+        }
+
+        .tree-lesson:hover {
+            border-color: var(--accent);
+            background: rgba(14, 165, 233, 0.05);
+        }
+
+        .tree-lesson.active {
+            border-color: var(--accent);
+            background: rgba(14, 165, 233, 0.1);
+            color: var(--accent);
+        }
+
+        .tree-lesson i {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+        }
+
+        .lesson-status {
+            margin-right: auto;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--border);
+        }
+
+        .lesson-status.completed {
+            background: var(--success);
+        }
+
+        .lesson-status.in-progress {
+            background: var(--accent);
+        }
+
+        /* ============================================
+           EDITOR AREA - Main Content
+           ============================================ */
+        .editor-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-lg);
+        }
+
+        /* Premium Toolbar */
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: var(--space-md) var(--space-lg);
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow);
+        }
+
+        .toolbar-group {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 0 var(--space-md);
+            border-left: 2px solid var(--border-light);
+        }
+
+        .toolbar-group:first-child {
+            border-right: 2px solid var(--border-light);
+            border-left: none;
+        }
+
+        .toolbar-btn {
+            width: 42px;
+            height: 42px;
+            border: none;
+            border-radius: var(--radius-sm);
+            background: transparent;
+            cursor: pointer;
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .toolbar-btn:hover {
+            background: var(--accent);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .toolbar-btn.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        .toolbar-btn[data-tooltip]:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 4px 8px;
+            background: var(--text-primary);
+            color: white;
+            font-size: 0.75rem;
+            border-radius: var(--radius-sm);
+            white-space: nowrap;
+        }
+
+        .font-selector {
+            padding: var(--space-sm) var(--space-md);
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            background: var(--bg-surface);
+            cursor: pointer;
+        }
+
+        .font-selector:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .color-picker-wrapper {
+            position: relative;
+        }
+
+        .color-picker {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 3px solid var(--border);
+            cursor: pointer;
+        }
+
+        .color-picker::-webkit-color-swatch-wrapper {
+            padding: 0;
+        }
+
+        .color-picker::-webkit-color-swatch {
+            border: none;
+            border-radius: 50%;
+        }
+
+        /* Editor Canvas */
+        .editor-canvas {
+            flex: 1;
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: var(--space-2xl);
+            min-height: 600px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-light);
+            font-size: 1.1rem;
+            line-height: 2;
+            outline: none;
+            transition: box-shadow var(--transition);
+        }
+
+        .editor-canvas:focus {
+            box-shadow: var(--shadow-lg), 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+
+        .editor-canvas h1 {
+            font-size: 2.5rem;
+            margin-bottom: var(--space-lg);
+            color: var(--text-primary);
+        }
+
+        .editor-canvas h2 {
+            font-size: 1.8rem;
+            margin: var(--space-xl) 0 var(--space-md);
+            color: var(--text-primary);
+        }
+
+        .editor-canvas p {
+            margin-bottom: var(--space-md);
+            color: var(--text-secondary);
+        }
+
+        /* Content Blocks in Editor */
+        .content-block {
+            position: relative;
+            margin-bottom: var(--space-lg);
+            padding: var(--space-md);
+            border-radius: var(--radius);
+            border: 2px dashed transparent;
+            transition: all var(--transition);
+        }
+
+        .content-block:hover {
+            border-color: var(--accent);
+        }
+
+        .content-block.selected {
+            border-color: var(--accent);
+            background: rgba(14, 165, 233, 0.05);
+        }
+
+        .content-block-actions {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: none;
+            gap: var(--space-xs);
+            background: var(--bg-card);
+            padding: var(--space-xs);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+        }
+
+        .content-block:hover .content-block-actions {
+            display: flex;
+        }
+
+        .block-action-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-surface);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            transition: all var(--transition);
+        }
+
+        .block-action-btn:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        .block-action-btn.delete:hover {
+            background: var(--danger);
+        }
+
+        /* Image Block */
+        .image-block {
+            text-align: center;
+        }
+
+        .image-block img {
+            max-width: 100%;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .image-caption {
+            margin-top: var(--space-sm);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* Video Block */
+        .video-block {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: var(--radius);
+        }
+
+        .video-block iframe,
+        .video-block video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: var(--radius);
+        }
+
+        /* Quiz Block */
+        .quiz-block {
+            background: var(--bg-surface);
+            border-radius: var(--radius);
+            padding: var(--space-lg);
+            border: 2px solid var(--accent);
+        }
+
+        .quiz-question {
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+            color: var(--text-primary);
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-md);
+            background: var(--bg-card);
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .quiz-option:hover {
+            border-color: var(--accent);
+        }
+
+        .quiz-option.correct {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .quiz-option.incorrect {
+            border-color: var(--danger);
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .option-marker {
+            width: 28px;
+            height: 28px;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* Game Block */
+        .game-block {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(217, 119, 6, 0.1));
+            border-radius: var(--radius);
+            padding: var(--space-xl);
+            text-align: center;
+            border: 2px solid var(--accent);
+        }
+
+        .game-icon {
+            font-size: 4rem;
+            margin-bottom: var(--space-md);
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .game-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: var(--space-sm);
+        }
+
+        .game-desc {
+            color: var(--text-secondary);
+            margin-bottom: var(--space-lg);
+        }
+
+        /* ============================================
+           PROPERTIES PANEL - Right Sidebar
+           ============================================ */
+        .properties-panel {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-lg);
+            max-height: calc(100vh - 120px);
+            overflow-y: auto;
+        }
+
+        .properties-panel::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .properties-panel::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 3px;
+        }
+
+        .property-group {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow);
+        }
+
+        .property-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: var(--space-md);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .property-title i {
+            color: var(--accent);
+        }
+
+        .property-input {
+            width: 100%;
+            padding: var(--space-md);
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            background: var(--bg-surface);
+            transition: all var(--transition);
+            margin-bottom: var(--space-md);
+        }
+
+        .property-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+
+        .property-row {
+            display: flex;
+            gap: var(--space-sm);
+        }
+
+        .property-row .property-input {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        /* Range Slider */
+        .range-wrapper {
+            margin-bottom: var(--space-md);
+        }
+
+        .range-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--space-sm);
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .range-slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: var(--border-light);
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--gradient-accent);
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(14, 165, 233, 0.3);
+        }
+
+        /* Toggle Switch */
+        .toggle-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: var(--space-sm);
+        }
+
+        .toggle-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--border);
+            border-radius: var(--radius-full);
+            transition: all var(--transition);
+        }
+
+        .toggle-slider::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: all var(--transition);
+        }
+
+        .toggle-switch input:checked + .toggle-slider {
+            background: var(--accent);
+        }
+
+        .toggle-switch input:checked + .toggle-slider::before {
+            transform: translateX(24px);
+        }
+
+        /* Color Palette Picker */
+        .color-palette {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-sm);
+        }
+
+        .palette-color {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: var(--radius);
+            border: 3px solid var(--border-light);
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .palette-color:hover {
+            transform: scale(1.1);
+        }
+
+        .palette-color.active {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px var(--accent);
+        }
+
+        /* ============================================
+           STUDENT VIEW - Interactive Learning
+           ============================================ */
+        .student-view {
+            display: none;
+        }
+
+        .student-view.active {
+            display: block;
+        }
+
+        .student-header {
+            background: var(--gradient-premium);
+            padding: var(--space-2xl);
+            color: white;
+            text-align: center;
+        }
+
+        .student-header h1 {
+            font-size: 2rem;
+            margin-bottom: var(--space-sm);
+        }
+
+        .student-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: var(--space-2xl);
+        }
+
+        /* Student Card */
+        .student-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            padding: var(--space-xl);
+            margin-bottom: var(--space-xl);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-light);
+            transition: all var(--transition);
+        }
+
+        .student-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+
+        .student-card h2 {
+            font-size: 1.4rem;
+            margin-bottom: var(--space-md);
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .student-card h2 i {
+            color: var(--accent);
+        }
+
+        .student-card p {
+            color: var(--text-secondary);
+            line-height: 1.9;
+        }
+
+        /* Understanding Check */
+        .understanding-check {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(16, 185, 129, 0.1));
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin: var(--space-xl) 0;
+            border: 2px solid var(--accent);
+        }
+
+        .understanding-title {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            margin-bottom: var(--space-lg);
+        }
+
+        .understanding-title i {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        .understanding-title h3 {
+            font-size: 1.3rem;
+        }
+
+        /* Student Progress Dashboard */
+        .progress-dashboard {
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            padding: var(--space-xl);
+            margin-bottom: var(--space-xl);
+            box-shadow: var(--shadow);
+        }
+
+        .progress-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: var(--space-lg);
+        }
+
+        .progress-header h3 {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .progress-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-lg);
+        }
+
+        .stat-card {
+            background: var(--bg-surface);
+            border-radius: var(--radius);
+            padding: var(--space-lg);
+            text-align: center;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-accent);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: white;
+            margin: 0 auto var(--space-sm);
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* TTS Controls - Premium */
+        .tts-controls {
+            display: flex;
+            align-items: center;
+            gap: var(--space-lg);
+            padding: var(--space-lg);
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(217, 119, 6, 0.1));
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-xl);
+            border: 1px solid rgba(14, 165, 233, 0.2);
+        }
+
+        .tts-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius-full);
+            background: var(--gradient-accent);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 6px 20px rgba(14, 165, 233, 0.3);
+            transition: all var(--transition);
+        }
+
+        .tts-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(14, 165, 233, 0.4);
+        }
+
+        .tts-btn.playing {
+            animation: ttsPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes ttsPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.4); }
+            50% { box-shadow: 0 0 0 20px rgba(14, 165, 233, 0); }
+        }
+
+        .tts-info {
+            flex: 1;
+        }
+
+        .tts-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .tts-status {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .tts-settings {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .speed-control {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .speed-control label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .speed-control input {
+            width: 100px;
+        }
+
+        /* ============================================
+           TOAST NOTIFICATIONS
+           ============================================ */
+        .toast-container {
+            position: fixed;
+            top: var(--space-xl);
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: var(--z-tooltip);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+
+        .toast {
+            padding: var(--space-md) var(--space-xl);
+            border-radius: var(--radius);
+            color: white;
+            font-weight: 600;
+            font-size: 0.95rem;
+            animation: toastSlideIn 0.5s ease, toastFadeOut 0.5s ease 3.5s forwards;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            max-width: 480px;
+        }
+
+        .toast.success { background: var(--gradient-accent); }
+        .toast.error { background: linear-gradient(135deg, var(--danger), #dc2626); }
+        .toast.warning { background: var(--gradient-gold); }
+        .toast.info { background: var(--gradient-primary); }
+
+        @keyframes toastSlideIn {
+            from { transform: translateY(-100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes toastFadeOut {
+            to { opacity: 0; transform: translateY(-20px); }
+        }
+
+        /* ============================================
+           MODAL SYSTEM
+           ============================================ */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: var(--z-modal-backdrop);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-xl);
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow: hidden;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-lg);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .modal-header h3 {
+            font-size: 1.25rem;
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-full);
+            background: var(--bg-surface);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            transition: all var(--transition);
+        }
+
+        .modal-close:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .modal-body {
+            padding: var(--space-xl);
+            overflow-y: auto;
+            max-height: calc(90vh - 140px);
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: var(--space-md);
+            padding: var(--space-lg);
+            border-top: 1px solid var(--border-light);
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+        @media (max-width: 1280px) {
+            .app-layout.active {
+                grid-template-columns: 280px 1fr;
+            }
+            
+            .properties-panel {
+                display: none;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .app-layout.active {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                display: none;
+            }
+            
+            .welcome-title {
+                font-size: 2.5rem;
+            }
+            
+            .mode-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .leaders-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .welcome-header {
+                padding: var(--space-xl);
+            }
+            
+            .welcome-title {
+                font-size: 2rem;
+            }
+            
+            .welcome-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .leaders-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .mode-card {
+                padding: var(--space-xl);
+            }
+            
+            .progress-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .header-center {
+                display: none;
+            }
+        }
+
+        /* ============================================
+           ACCESSIBILITY
+           ============================================ */
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: white;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Premium Animated Background -->
+    <div class="premium-bg"></div>
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-logo">
+            <i class="fas fa-graduation-cap"></i>
+        </div>
+        <div class="loading-spinner"></div>
+        <div class="loading-text">جاري تحميل منصة كتبي التعليمية...</div>
+        <div class="loading-progress">
+            <div class="loading-progress-bar"></div>
+        </div>
+    </div>
+
+    <!-- Welcome Screen -->
+    <div class="welcome-screen active" id="welcomeScreen">
+        <div class="welcome-hero">
+            <!-- Welcome Header -->
+            <div class="welcome-header">
+                <div class="welcome-logo">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <h1 class="welcome-title">Kitabi Premium</h1>
+                <p class="welcome-subtitle">منصتك التعليمية الذكية الأولى عالمياً - حيث يلتقي التميز بالابتكار في تجربة تعليمية استثنائية</p>
+            </div>
+
+            <!-- Leadership Section -->
+            <div class="leadership-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <h2 class="section-title">إعداد وتنظيم المنصة</h2>
+                </div>
+                <div class="leaders-grid">
+                    <div class="leader-card">
+                        <div class="leader-avatar">
+                            <i class="fas fa-pen-fancy"></i>
+                        </div>
+                        <h3 class="leader-name">أ. سوزان كليب</h3>
+                        <span class="leader-role">إعداد المنصة</span>
+                    </div>
+                    <div class="leader-card">
+                        <div class="leader-avatar">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <h3 class="leader-name">أ. جيهان فراج</h3>
+                        <span class="leader-role">منسقة القسم</span>
+                    </div>
+                    <div class="leader-card">
+                        <div class="leader-avatar">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h3 class="leader-name">أ. مردة يوسف بوعلي</h3>
+                        <span class="leader-role">المديرة المساعدة</span>
+                    </div>
+                    <div class="leader-card">
+                        <div class="leader-avatar">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <h3 class="leader-name">أ. هنادي علي فارس</h3>
+                        <span class="leader-role">مديرة المدرسة</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mode Selection -->
+            <div class="mode-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-sign-in-alt"></i>
+                    </div>
+                    <h2 class="section-title">اختر وضع الدخول للوصول لمنصتك</h2>
+                </div>
+                <div class="mode-grid">
+                    <!-- Teacher Mode -->
+                    <div class="mode-card teacher" onclick="switchMode('teacher')">
+                        <div class="mode-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <h3 class="mode-name">المعلمات والمعلمون</h3>
+                        <p class="mode-desc">أنشئ دروساً تفاعلية مذهلة وأضف صوراً وفيديوهات وألعاب تعليمية مع أدوات متقدمة للتحقق من فهم الطلاب</p>
+                        <div class="mode-features">
+                            <span class="mode-feature"><i class="fas fa-plus"></i> إنشاء الدروس</span>
+                            <span class="mode-feature"><i class="fas fa-chart-bar"></i> متابعة الأداء</span>
+                            <span class="mode-feature"><i class="fas fa-gamepad"></i> ألعاب تعليمية</span>
+                        </div>
+                    </div>
+
+                    <!-- Student Mode -->
+                    <div class="mode-card student" onclick="switchMode('student')">
+                        <div class="mode-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <h3 class="mode-name">الطلاب والطالبات</h3>
+                        <p class="mode-desc">استمتع بتجربة تعليمية فريدة مع قراءة صوتية مميزة وتمارين تفاعلية وألعاب ممتعة تناسب مستواك</p>
+                        <div class="mode-features">
+                            <span class="mode-feature"><i class="fas fa-headphones"></i> قراءة صوتية</span>
+                            <span class="mode-feature"><i class="fas fa-star"></i> نقاط ومكافآت</span>
+                            <span class="mode-feature"><i class="fas fa-brain"></i> اختبارات ذكية</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Teacher Mode - Main Application -->
+    <div class="main-app" id="teacherMode">
+        <!-- App Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="app-logo" onclick="goHome()">
+                    <i class="fas fa-book-open"></i>
+                    <span>Kitabi</span>
+                </div>
+                <nav class="breadcrumb">
+                    <span>المقررات</span>
+                    <i class="fas fa-chevron-left"></i>
+                    <span class="breadcrumb-current" id="currentCourse">الفصل الأول</span>
+                    <i class="fas fa-chevron-left"></i>
+                    <span class="breadcrumb-current" id="currentLesson">الدرس الأول</span>
+                </nav>
+            </div>
+            <div class="header-center">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="ابحث عن درس أو مقرر...">
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="header-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </button>
+                <button class="header-btn">
+                    <i class="fas fa-cog"></i>
+                </button>
+                <div class="xp-bar">
+                    <div class="xp-avatar">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <div class="xp-info">
+                        <span class="xp-level">مستوى 5</span>
+                        <div class="xp-progress">
+                            <div class="xp-progress-bar" style="width: 75%"></div>
+                        </div>
+                    </div>
+                    <span class="xp-points">1250 نقطة</span>
+                </div>
+                <button class="btn btn-primary" onclick="saveContent()">
+                    <i class="fas fa-save"></i>
+                    <span>حفظ</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- App Layout -->
+        <div class="app-layout active">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <!-- Course Management -->
+                <div class="tool-section">
+                    <div class="section-label">
+                        <i class="fas fa-folder-open"></i>
+                        إدارة المحتوى
+                    </div>
+                    <button class="tool-btn" onclick="createNewCourse()">
+                        <i class="fas fa-plus-circle"></i>
+                        إضافة مقرر جديد
+                    </button>
+                    <button class="tool-btn" onclick="addNewChapter()">
+                        <i class="fas fa-folder-plus"></i>
+                        إضافة فصل
+                    </button>
+                    <button class="tool-btn" onclick="addNewLesson()">
+                        <i class="fas fa-file-plus"></i>
+                        إضافة درس جديد
+                    </button>
+                </div>
+
+                <!-- Content Types - Special Icons -->
+                <div class="tool-section">
+                    <div class="section-label">
+                        <i class="fas fa-layer-group"></i>
+                        أنواع المحتوى
+                    </div>
+                    <div class="content-types">
+                        <button class="content-type-btn" onclick="addTextBlock()" title="إضافة نص">
+                            <i class="fas fa-paragraph"></i>
+                            <span>نص</span>
+                        </button>
+                        <button class="content-type-btn" onclick="addImage()" title="إضافة صورة">
+                            <i class="fas fa-image"></i>
+                            <span>صورة</span>
+                        </button>
+                        <button class="content-type-btn" onclick="addVideo()" title="إضافة فيديو">
+                            <i class="fas fa-video"></i>
+                            <span>فيديو</span>
+                        </button>
+                        <button class="content-type-btn" onclick="addAudio()" title="إضافة صوت">
+                            <i class="fas fa-microphone"></i>
+                            <span>صوت</span>
+                        </button>
+                        <button class="content-type-btn" onclick="addQuiz()" title="إضافة اختبار">
+                            <i class="fas fa-clipboard-check"></i>
+                            <span>اختبار</span>
+                        </button>
+                        <button class="content-type-btn" onclick="addGame()" title="إضافة لعبة">
+                            <i class="fas fa-gamepad"></i>
+                            <span>لعبة</span>
+                        </button>
+                        <button class="content-type-btn" onclick="addFlashcard()" title="بطاقات تعليمية">
+                            <i class="fas fa-cards"></i>
+                            <span>بطاقات</span>
+                        </button>
+                        <button class="content-type-btn" onclick="addMatching()" title="نشاط مطابقة">
+                            <i class="fas fa-project-diagram"></i>
+                            <span>مطابقة</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Formatting Tools -->
+                <div class="tool-section">
+                    <div class="section-label">
+                        <i class="fas fa-pen"></i>
+                        التنسيق والخطوط
+                    </div>
+                    <select class="font-selector" id="fontSelector" onchange="changeFont(this.value)">
+                        <option value="IBM Plex Sans Arabic">IBM Plex Sans Arabic</option>
+                        <option value="Amiri">Amiri (كلاسيكي)</option>
+                        <option value="Almarai">Almarai (ودي)</option>
+                        <option value="Tajawal">Tajawal (حديث)</option>
+                        <option value="Cairo">Cairo (هندسي)</option>
+                    </select>
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 12px;">
+                        <button class="toolbar-btn" onclick="formatText('bold')" title="عريض">
+                            <i class="fas fa-bold"></i>
+                        </button>
+                        <button class="toolbar-btn" onclick="formatText('italic')" title="مائل">
+                            <i class="fas fa-italic"></i>
+                        </button>
+                        <button class="toolbar-btn" onclick="formatText('underline')" title="تحته خط">
+                            <i class="fas fa-underline"></i>
+                        </button>
+                        <button class="toolbar-btn" onclick="formatText('justifyRight')" title="محاذاة لليمين">
+                            <i class="fas fa-align-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Course Tree -->
+                <div class="tool-section">
+                    <div class="section-label">
+                        <i class="fas fa-sitemap"></i>
+                        هيكل المقرر
+                    </div>
+                    <div class="course-tree">
+                        <div class="tree-item">
+                            <div class="tree-chapter" onclick="toggleChapter(this)">
+                                <i class="fas fa-book"></i>
+                                الفصل الأول: المقدمة
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="tree-lessons show">
+                                <div class="tree-lesson active" onclick="selectLesson(this, 'lesson1')">
+                                    <i class="fas fa-file-alt"></i>
+                                    الدرس الأول
+                                    <span class="lesson-status in-progress"></span>
+                                </div>
+                                <div class="tree-lesson" onclick="selectLesson(this, 'lesson2')">
+                                    <i class="fas fa-file-alt"></i>
+                                    الدرس الثاني
+                                    <span class="lesson-status"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tree-item">
+                            <div class="tree-chapter collapsed" onclick="toggleChapter(this)">
+                                <i class="fas fa-book"></i>
+                                الفصل الثاني: المتقدم
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="tree-lessons">
+                                <div class="tree-lesson" onclick="selectLesson(this, 'lesson3')">
+                                    <i class="fas fa-file-alt"></i>
+                                    الدرس الثالث
+                                    <span class="lesson-status"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Editor Area -->
+            <main class="editor-wrapper">
+                <div class="toolbar">
+                    <div class="toolbar-group">
+                        <button class="toolbar-btn" onclick="formatText('bold')" title="عريض" data-tooltip="عريض">
+                            <i class="fas fa-bold"></i>
+                        </button>
+                        <button class="toolbar-btn" onclick="formatText('italic')" title="مائل">
+                            <i class="fas fa-italic"></i>
+                        </button>
+                        <button class="toolbar-btn" onclick="formatText('underline')" title="تحته خط">
+                            <i class="fas fa-underline"></i>
+                        </button>
+                        <button class="toolbar-btn" onclick="formatText('strikeThrough')" title="مشطوب">
+                            <i class="fas fa-strikethrough"></i>
+                        </button>
+                    </div>
+                    <div class="toolbar-group">
+                        <button class="toolbar-btn" onclick="formatText('justifyRight')" title="محاذاة لليمين">
+                            <i class="fas fa-align-right"></i>
+                        </button>
+                        <button class="toolbar-btn" onclick="formatText('justifyCenter')" title="محاذاة للوسط">
+                            <i class="fas fa-align-center"></i>
+                        </button>
+                        <button class="toolbar-btn" onclick="formatText('justifyFull')" title="محاذاة كاملة">
+                            <i class="fas fa-align-justify"></i>
+                        </button>
+                    </div>
+                    <div class="toolbar-group">
+                        <button class="toolbar-btn" onclick="formatText('insertUnorderedList')" title="قائمة نقطية">
+                            <i class="fas fa-list-ul"></i>
+                        </button>
+                        <button class="toolbar-btn" onclick="formatText('insertOrderedList')" title="قائمة مرقمة">
+                            <i class="fas fa-list-ol"></i>
+                        </button>
+                    </div>
+                    <div class="toolbar-group">
+                        <input type="color" class="color-picker" id="textColor" value="#0F172A" onchange="changeTextColor(this.value)" title="لون النص">
+                        <input type="color" class="color-picker" id="bgColor" value="#FFFFFF" onchange="changeBgColor(this.value)" title="لون الخلفية">
+                    </div>
+                    <div class="toolbar-group">
+                        <button class="toolbar-btn" onclick="addHighlight()" title="تظليل">
+                            <i class="fas fa-highlighter"></i>
+                        </button>
+                        <button class="toolbar-btn" onclick="addLink()" title="إضافة رابط">
+                            <i class="fas fa-link"></i>
+                        </button>
+                        <button class="toolbar-btn" onclick="addTable()" title="إضافة جدول">
+                            <i class="fas fa-table"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="editor-canvas" id="authorCanvas" contenteditable="true">
+                    <h1 style="text-align: center; color: #0F172A; margin-bottom: 30px;">الدرس الأول: المفاهيم الأساسية</h1>
+                    
+                    <h2>مقدمة الدرس</h2>
+                    <p>مرحباً بكم في درسنا الأول! في هذا الدرس سنستكشف معاً المفاهيم الأساسية التي ستساعدكم على فهم المادة بشكل أعمق.</p>
+                    
+                    <h2>أهداف الدرس</h2>
+                    <ul>
+                        <li>فهم المفاهيم الأساسية والمصطلحات المهمة</li>
+                        <li>القدرة على تطبيق ما تعلمته في مواقف عملية</li>
+                        <li>تطوير مهارات التفكير النقدي والتحليلي</li>
+                    </ul>
+                    
+                    <div class="content-block quiz-block">
+                        <div class="quiz-question">السؤال الأول: ما هو المفهوم الذي يشير إلى نقل المعرفة للواقع؟</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="checkAnswer(this, false)">
+                                <span class="option-marker">أ</span>
+                                <span>الأساس</span>
+                            </div>
+                            <div class="quiz-option" onclick="checkAnswer(this, true)">
+                                <span class="option-marker">ب</span>
+                                <span>التطبيق</span>
+                            </div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false)">
+                                <span class="option-marker">ج</span>
+                                <span>التطور</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-block game-block">
+                        <i class="fas fa-gamepad game-icon"></i>
+                        <h4 class="game-title">لعبة تعليمية تفاعلية</h4>
+                        <p class="game-desc">لعبة ترفيهية لتعزيز المفهوم الدراسي</p>
+                        <button class="btn btn-primary">بدء اللعبة</button>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Properties Panel -->
+            <aside class="properties-panel">
+                <div class="property-group">
+                    <div class="property-title">
+                        <i class="fas fa-heading"></i>
+                        إعدادات الدرس
+                    </div>
+                    <input type="text" class="property-input" id="lessonTitle" placeholder="عنوان الدرس" value="الدرس الأول: المفاهيم الأساسية">
+                    <div class="property-row">
+                        <input type="text" class="property-input" placeholder="الفصل" value="الفصل الأول">
+                        <input type="number" class="property-input" placeholder="الترتيب" value="1">
+                    </div>
+                </div>
+
+                <div class="property-group">
+                    <div class="property-title">
+                        <i class="fas fa-sliders-h"></i>
+                        إعدادات القراءة الصوتية
+                    </div>
+                    <div class="range-wrapper">
+                        <div class="range-label">
+                            <span>سرعة القراءة</span>
+                            <span id="speedValue">1x</span>
+                        </div>
+                        <input type="range" class="range-slider" min="0.5" max="2" step="0.1" value="1" onchange="updateSpeed(this.value)">
+                    </div>
+                    <div class="toggle-wrapper">
+                        <span class="toggle-label">تفعيل القراءة الصوتية</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-wrapper">
+                        <span class="toggle-label">التشكيل التلقائي</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="property-group">
+                    <div class="property-title">
+                        <i class="fas fa-chart-line"></i>
+                        تتبع فهم الطلاب
+                    </div>
+                    <div class="toggle-wrapper">
+                        <span class="toggle-label">إظهار إحصائيات الأداء</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-wrapper">
+                        <span class="toggle-label">تنبيهات تراجع الطلاب</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-wrapper">
+                        <span class="toggle-label">تقرير الأداء الأسبوعي</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="property-group">
+                    <div class="property-title">
+                        <i class="fas fa-palette"></i>
+                        تخصيص الألوان
+                    </div>
+                    <div class="color-palette">
+                        <div class="palette-color active" style="background: #0F172A;" onclick="setThemeColor('#0F172A')"></div>
+                        <div class="palette-color" style="background: #0EA5E9;" onclick="setThemeColor('#0EA5E9')"></div>
+                        <div class="palette-color" style="background: #D97706;" onclick="setThemeColor('#D97706')"></div>
+                        <div class="palette-color" style="background: #10B981;" onclick="setThemeColor('#10B981')"></div>
+                        <div class="palette-color" style="background: #8B5CF6;" onclick="setThemeColor('#8B5CF6')"></div>
+                        <div class="palette-color" style="background: #EC4899;" onclick="setThemeColor('#EC4899')"></div>
+                        <div class="palette-color" style="background: #6366F1;" onclick="setThemeColor('#6366F1')"></div>
+                        <div class="palette-color" style="background: #14B8A6;" onclick="setThemeColor('#14B8A6')"></div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Student Mode -->
+    <div class="student-view" id="studentMode">
+        <!-- Student Header -->
+        <div class="student-header">
+            <h1><i class="fas fa-book-open"></i> منصة كتبي التعليمية</h1>
+            <p>رحلة التعلم الممتعة تبدأ من هنا</p>
+        </div>
+
+        <!-- Student Content -->
+        <div class="student-content" id="studentCanvas">
+            <!-- Progress Dashboard -->
+            <div class="progress-dashboard">
+                <div class="progress-header">
+                    <h3><i class="fas fa-chart-pie"></i> تقدمك في هذا الدرس</h3>
+                </div>
+                <div class="progress-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="stat-value">75%</div>
+                        <div class="stat-label">نسبة الإنجاز</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: var(--gradient-gold);">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-value">150</div>
+                        <div class="stat-label">النقاط</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: var(--success);">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-value">3</div>
+                        <div class="stat-label">الأوسمة</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #8B5CF6, #EC4899);">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="stat-value">7</div>
+                        <div class="stat-label">أيام متواصلة</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TTS Controls -->
+            <div class="tts-controls">
+                <button class="tts-btn" id="ttsButton" onclick="toggleTTS()">
+                    <i class="fas fa-play" id="ttsIcon"></i>
+                </button>
+                <div class="tts-info">
+                    <div class="tts-label">القراءة الصوتية بتقنية الذكاء الاصطناعي</div>
+                    <div class="tts-status" id="ttsStatus">اضغط للاستماع إلى الدرس</div>
+                </div>
+                <div class="tts-settings">
+                    <div class="speed-control">
+                        <label>السرعة:</label>
+                        <input type="range" class="range-slider" min="0.5" max="1.5" step="0.1" value="0.9" id="ttsSpeed" onchange="updateTTSSpeed(this.value)">
+                        <span id="ttsSpeedValue">0.9x</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Understanding Check -->
+            <div class="understanding-check">
+                <div class="understanding-title">
+                    <i class="fas fa-brain"></i>
+                    <h3>تحقق من فهمك</h3>
+                </div>
+                <p style="margin-bottom: 20px; color: var(--text-secondary);">أجب على الأسئلة التالية للتحقق من فهمك للدرس:</p>
+                
+                <div class="quiz-block" style="margin-top: 20px;">
+                    <div class="quiz-question">السؤال: ما هو المفهوم الذي يشير إلى نقل المعرفة للواقع؟</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="checkAnswer(this, false)">
+                            <span class="option-marker">أ</span>
+                            <span>الأساس</span>
+                        </div>
+                        <div class="quiz-option" onclick="checkAnswer(this, true)">
+                            <span class="option-marker">ب</span>
+                            <span>التطبيق</span>
+                        </div>
+                        <div class="quiz-option" onclick="checkAnswer(this, false)">
+                            <span class="option-marker">ج</span>
+                            <span>التطور</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lesson Content -->
+            <div class="student-card">
+                <h2><i class="fas fa-lightbulb" style="color: var(--accent);"></i> مفهوم التطبيق</h2>
+                <p>التطبيق هو نقل المعرفة النظرية إلى الواقع العملي. عندما تتعلم مفهوماً جديداً، يجب أن تطبقه في مواقف حقيقية لتثبيت ذلك الفهم في ذاكرتك.</p>
+            </div>
+
+            <div class="student-card">
+                <h2><i class="fas fa-gamepad" style="color: var(--gold);"></i> نشاط تفاعلي</h2>
+                <p>لعبة تعليمية ممتعة تساعدك على ترسيخ المفهوم:</p>
+                <button class="btn btn-primary" style="margin-top: 15px;">
+                    <i class="fas fa-play"></i>
+                    بدء اللعبة التعليمية
+                </button>
+            </div>
+
+            <!-- Game Section -->
+            <div class="content-block game-block" style="margin-top: 20px;">
+                <i class="fas fa-puzzle-piece game-icon"></i>
+                <h4 class="game-title">لعبة ترتيب الكلمات</h4>
+                <p class="game-desc">ساعد في ترتيب الكلمات لتكوين جملة صحيحة</p>
+                <button class="btn btn-gold" style="margin-top: 15px;">
+                    <i class="fas fa-gamepad"></i>
+                    العب الآن
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Adding Content -->
+    <div class="modal-overlay" id="contentModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">إضافة محتوى جديد</h3>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic content will be inserted here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal()">إلغاء</button>
+                <button class="btn btn-primary" onclick="addContent()">إضافة</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // APP INITIALIZATION
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hide loading screen after animation
+            setTimeout(function() {
+                document.getElementById('loadingScreen').classList.add('hidden');
+            }, 2000);
+            
+            // Initialize course tree
+            initializeCourseTree();
+            
+            // Load saved preferences
+            loadUserPreferences();
+        });
+
+        // ============================================
+        // NAVIGATION & MODE SWITCHING
+        // ============================================
+        function switchMode(mode) {
+            // Hide welcome screen
+            document.getElementById('welcomeScreen').classList.remove('active');
+            
+            // Hide all modes first
+            document.getElementById('teacherMode').classList.remove('active');
+            document.getElementById('studentMode').classList.remove('active');
+            
+            // Show selected mode
+            if (mode === 'teacher') {
+                document.getElementById('teacherMode').style.display = 'block';
+                showToast('مرحباً بك في وضع المعلم - يمكنك الآن إنشاء الدروس وإدارة المحتوى', 'success');
+            } else if (mode === 'student') {
+                document.getElementById('studentMode').classList.add('active');
+                loadStudentContent();
+                showToast('مرحباً بك في وضع الطالب - رحلة التعلم الممتعة تبدأ الآن', 'success');
+            }
+        }
+
+        function goHome() {
+            // Hide all modes
+            document.getElementById('teacherMode').style.display = 'none';
+            document.getElementById('teacherMode').classList.remove('active');
+            document.getElementById('studentMode').classList.remove('active');
+            
+            // Show welcome screen
+            document.getElementById('welcomeScreen').classList.add('active');
+            showToast('العودة للشاشة الرئيسية', 'info');
+        }
+
+        // ============================================
+        // TOAST NOTIFICATIONS
+        // ============================================
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const icons = {
+                success: 'fa-check-circle',
+                error: 'fa-times-circle',
+                warning: 'fa-exclamation-triangle',
+                info: 'fa-info-circle'
+            };
+            
+            toast.innerHTML = `<i class="fas ${icons[type]}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 4000);
+        }
+
+        // ============================================
+        // COURSE TREE FUNCTIONS
+        // ============================================
+        function toggleChapter(element) {
+            element.classList.toggle('collapsed');
+            const lessons = element.nextElementSibling;
+            lessons.classList.toggle('show');
+        }
+
+        function selectLesson(element, lessonId) {
+            document.querySelectorAll('.tree-lesson').forEach(l => l.classList.remove('active'));
+            element.classList.add('active');
+            
+            const lessonName = element.textContent.trim();
+            document.getElementById('currentLesson').textContent = lessonName;
+            document.getElementById('lessonTitle').value = lessonName;
+            
+            showToast(`تم تحميل: ${lessonName}`, 'info');
+        }
+
+        function initializeCourseTree() {
+            document.querySelectorAll('.tree-chapter').forEach(chapter => {
+                chapter.addEventListener('click', function(e) {
+                    if (e.target.classList.contains('fa-chevron-down')) {
+                        e.stopPropagation();
+                        toggleChapter(this);
+                    }
+                });
+            });
+        }
+
+        // ============================================
+        // EDITOR FUNCTIONS
+        // ============================================
+        function formatText(command) {
+            document.execCommand(command, false, null);
+            document.getElementById('authorCanvas').focus();
+        }
+
+        function changeTextColor(color) {
+            document.execCommand('foreColor', false, color);
+            document.getElementById('authorCanvas').focus();
+        }
+
+        function changeBgColor(color) {
+            document.execCommand('hiliteColor', false, color);
+            document.getElementById('authorCanvas').focus();
+        }
+
+        function addHighlight() {
+            document.execCommand('hiliteColor', false, 'rgba(14, 165, 233, 0.3)');
+        }
+
+        function addLink() {
+            const url = prompt('أدخل الرابط:');
+            if (url) {
+                document.execCommand('createLink', false, url);
+            }
+        }
+
+        function addTable() {
+            const rows = prompt('عدد الصفوف:', '3');
+            const cols = prompt('عدد الأعمدة:', '3');
+            if (rows && cols) {
+                let tableHTML = '<table style="width: 100%; border-collapse: collapse; margin: 20px 0;">';
+                for (let i = 0; i < rows; i++) {
+                    tableHTML += '<tr>';
+                    for (let j = 0; j < cols; j++) {
+                        tableHTML += '<td style="border: 1px solid #E2E8F0; padding: 12px; text-align: center;">خلية</td>';
+                    }
+                    tableHTML += '</tr>';
+                }
+                tableHTML += '</table>';
+                document.getElementById('authorCanvas').insertAdjacentHTML('beforeend', tableHTML);
+            }
+        }
+
+        function changeFont(fontName) {
+            document.getElementById('authorCanvas').style.fontFamily = fontName;
+        }
+
+        // ============================================
+        // CONTENT MANAGEMENT
+        // ============================================
+        function createNewCourse() {
+            showToast('سيتم إنشاء مقرر جديد', 'info');
+        }
+
+        function addNewChapter() {
+            showToast('تم إضافة فصل جديد', 'success');
+        }
+
+        function addNewLesson() {
+            showToast('تم إضافة درس جديد', 'success');
+        }
+
+        // Content Type Functions
+        function addTextBlock() {
+            const canvas = document.getElementById('authorCanvas');
+            const newBlock = document.createElement('div');
+            newBlock.className = 'content-block';
+            newBlock.innerHTML = '<p style="margin: 20px 0; color: var(--text-secondary);">أضف نصك هنا...</p><div class="content-block-actions"><button class="block-action-btn" onclick="moveBlock(this, \'up\')"><i class="fas fa-arrow-up"></i></button><button class="block-action-btn" onclick="moveBlock(this, \'down\')"><i class="fas fa-arrow-down"></i></button><button class="block-action-btn delete" onclick="deleteBlock(this)"><i class="fas fa-trash"></i></button></div>';
+            canvas.appendChild(newBlock);
+            canvas.scrollTop = canvas.scrollHeight;
+            showToast('تم إضافة كتلة نصية', 'success');
+        }
+
+        function addImage() {
+            const url = prompt('أدخل رابط الصورة:');
+            if (url) {
+                const canvas = document.getElementById('authorCanvas');
+                const imgBlock = document.createElement('div');
+                imgBlock.className = 'content-block image-block';
+                imgBlock.innerHTML = `<img src="${url}" alt="صورة توضيحية"><p class="image-caption">وصف الصورة</p><div class="content-block-actions"><button class="block-action-btn" onclick="moveBlock(this, \'up\')"><i class="fas fa-arrow-up"></i></button><button class="block-action-btn" onclick="moveBlock(this, \'down\')"><i class="fas fa-arrow-down"></i></button><button class="block-action-btn delete" onclick="deleteBlock(this)"><i class="fas fa-trash"></i></button></div>`;
+                canvas.appendChild(imgBlock);
+                canvas.scrollTop = canvas.scrollHeight;
+                showToast('تم إضافة الصورة', 'success');
+            }
+        }
+
+        function addVideo() {
+            const url = prompt('أدخل رابط الفيديو (YouTube):');
+            if (url) {
+                const canvas = document.getElementById('authorCanvas');
+                const videoId = url.split('v=')[1] || url.split('/').pop();
+                const videoBlock = document.createElement('div');
+                videoBlock.className = 'content-block video-block';
+                videoBlock.innerHTML = `<iframe src="https://www.youtube.com/embed/${videoId}" allowfullscreen></iframe><div class="content-block-actions"><button class="block-action-btn" onclick="moveBlock(this, \'up\')"><i class="fas fa-arrow-up"></i></button><button class="block-action-btn" onclick="moveBlock(this, \'down\')"><i class="fas fa-arrow-down"></i></button><button class="block-action-btn delete" onclick="deleteBlock(this)"><i class="fas fa-trash"></i></button></div>`;
+                canvas.appendChild(videoBlock);
+                canvas.scrollTop = canvas.scrollHeight;
+                showToast('تم إضافة الفيديو', 'success');
+            }
+        }
+
+        function addAudio() {
+            const url = prompt('أدخل رابط الملف الصوتي:');
+            if (url) {
+                const canvas = document.getElementById('authorCanvas');
+                const audioBlock = document.createElement('div');
+                audioBlock.className = 'content-block';
+                audioBlock.innerHTML = `<audio src="${url}" controls style="width: 100%; margin: 20px 0;"></audio><div class="content-block-actions"><button class="block-action-btn" onclick="moveBlock(this, \'up\')"><i class="fas fa-arrow-up"></i></button><button class="block-action-btn" onclick="moveBlock(this, \'down\')"><i class="fas fa-arrow-down"></i></button><button class="block-action-btn delete" onclick="deleteBlock(this)"><i class="fas fa-trash"></i></button></div>`;
+                canvas.appendChild(audioBlock);
+                canvas.scrollTop = canvas.scrollHeight;
+                showToast('تم إضافة الملف الصوتي', 'success');
+            }
+        }
+
+        function addQuiz() {
+            const canvas = document.getElementById('authorCanvas');
+            const quizHTML = `
+                <div class="content-block quiz-block">
+                    <div class="quiz-question">أضف سؤالك هنا:</div>
+                    <input type="text" class="property-input" placeholder="اكتب سؤالك" style="margin-bottom: 15px;">
+                    <div class="quiz-options">
+                        <div class="quiz-option"><span class="option-marker">أ</span><input type="text" class="property-input" placeholder="الخيار الأول"></div>
+                        <div class="quiz-option"><span class="option-marker">ب</span><input type="text" class="property-input" placeholder="الخيار الثاني"></div>
+                        <div class="quiz-option"><span class="option-marker">ج</span><input type="text" class="property-input" placeholder="الخيار الثالث"></div>
+                    </div>
+                    <div class="content-block-actions" style="position: relative; top: 0; margin-top: 15px;">
+                        <button class="block-action-btn" onclick="moveBlock(this, 'up')"><i class="fas fa-arrow-up"></i></button>
+                        <button class="block-action-btn" onclick="moveBlock(this, 'down')"><i class="fas fa-arrow-down"></i></button>
+                        <button class="block-action-btn delete" onclick="deleteBlock(this)"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+            `;
+            canvas.insertAdjacentHTML('beforeend', quizHTML);
+            canvas.scrollTop = canvas.scrollHeight;
+            showToast('تم إضافة اختبار تفاعلي', 'success');
+        }
+
+        function addGame() {
+            const canvas = document.getElementById('authorCanvas');
+            const gameHTML = `
+                <div class="content-block game-block">
+                    <i class="fas fa-gamepad game-icon"></i>
+                    <h4 class="game-title">لعبة تعليمية تفاعلية</h4>
+                    <p class="game-desc">أضف وصف اللعبة هنا</p>
+                    <button class="btn btn-primary">بدء اللعبة</button>
+                    <div class="content-block-actions" style="position: relative; top: 0; margin-top: 15px;">
+                        <button class="block-action-btn" onclick="moveBlock(this, 'up')"><i class="fas fa-arrow-up"></i></button>
+                        <button class="block-action-btn" onclick="moveBlock(this, 'down')"><i class="fas fa-arrow-down"></i></button>
+                        <button class="block-action-btn delete" onclick="deleteBlock(this)"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+            `;
+            canvas.insertAdjacentHTML('beforeend', gameHTML);
+            canvas.scrollTop = canvas.scrollHeight;
+            showToast('تم إضافة لعبة تعليمية', 'success');
+        }
+
+        function addFlashcard() {
+            showToast('ميزة البطاقات التعليمية - يمكنك إضافة بطاقات للمراجعة السريعة', 'info');
+        }
+
+        function addMatching() {
+            showToast('ميزة أنشطة المطابقة - يمكنك إنشاء أنشطة مطابقة تفاعلية', 'info');
+        }
+
+        // Block Actions
+        function moveBlock(btn, direction) {
+            const block = btn.closest('.content-block');
+            if (direction === 'up' && block.previousElementSibling) {
+                block.parentNode.insertBefore(block, block.previousElementSibling);
+            } else if (direction === 'down' && block.nextElementSibling) {
+                block.parentNode.insertBefore(block.nextElementSibling, block);
+            }
+        }
+
+        function deleteBlock(btn) {
+            const block = btn.closest('.content-block');
+            block.remove();
+            showToast('تم حذف الكتلة', 'warning');
+        }
+
+        // ============================================
+        // SAVE & EXPORT
+        // ============================================
+        function saveContent() {
+            const content = document.getElementById('authorCanvas').innerHTML;
+            const lessonData = {
+                title: document.getElementById('lessonTitle').value,
+                content: content,
+                font: document.getElementById('fontSelector').value,
+                timestamp: new Date().toISOString()
+            };
+            localStorage.setItem('kitabiLesson', JSON.stringify(lessonData));
+            showToast('تم حفظ المحتوى بنجاح!', 'success');
+        }
+
+        function loadUserPreferences() {
+            const savedFont = localStorage.getItem('kitabiFont');
+            if (savedFont) {
+                document.getElementById('fontSelector').value = savedFont;
+                document.getElementById('authorCanvas').style.fontFamily = savedFont;
+            }
+        }
+
+        // ============================================
+        // TTS FUNCTIONS
+        // ============================================
+        let speechSynthesis = window.speechSynthesis;
+        let currentUtterance = null;
+        let isPlaying = false;
+
+        function toggleTTS() {
+            if (isPlaying) {
+                stopTTS();
+            } else {
+                startTTS();
+            }
+        }
+
+        function startTTS() {
+            const text = document.getElementById('studentCanvas').innerText;
+            const speed = document.getElementById('ttsSpeed').value;
+            
+            currentUtterance = new SpeechSynthesisUtterance(text);
+            currentUtterance.lang = 'ar-SA';
+            currentUtterance.rate = parseFloat(speed);
+            currentUtterance.pitch = 1;
+            
+            const voices = speechSynthesis.getVoices();
+            const arabicVoice = voices.find(v => v.lang.includes('ar'));
+            if (arabicVoice) {
+                currentUtterance.voice = arabicVoice;
+            }
+            
+            currentUtterance.onstart = function() {
+                isPlaying = true;
+                document.getElementById('ttsIcon').className = 'fas fa-pause';
+                document.getElementById('ttsStatus').textContent = 'جاري القراءة بتقنية AI...';
+            };
+            
+            currentUtterance.onend = function() {
+                isPlaying = false;
+                document.getElementById('ttsIcon').className = 'fas fa-play';
+                document.getElementById('ttsStatus').textContent = 'تم الانتهاء من القراءة';
+            };
+            
+            speechSynthesis.speak(currentUtterance);
+        }
+
+        function stopTTS() {
+            speechSynthesis.cancel();
+            isPlaying = false;
+            document.getElementById('ttsIcon').className = 'fas fa-play';
+            document.getElementById('ttsStatus').textContent = 'تم إيقاف القراءة';
+        }
+
+        function updateTTSSpeed(value) {
+            document.getElementById('ttsSpeedValue').textContent = value + 'x';
+            if (isPlaying) {
+                stopTTS();
+                startTTS();
+            }
+        }
+
+        function updateSpeed(value) {
+            document.getElementById('speedValue').textContent = value + 'x';
+        }
+
+        // ============================================
+        // STUDENT VIEW
+        // ============================================
+        function loadStudentContent() {
+            const savedData = localStorage.getItem('kitabiLesson');
+            if (savedData) {
+                const lessonData = JSON.parse(savedData);
+                showToast(`تم تحميل: ${lessonData.title}`, 'success');
+            }
+        }
+
+        // ============================================
+        // QUIZ FUNCTIONS
+        // ============================================
+        function checkAnswer(element, isCorrect) {
+            const options = element.parentElement.querySelectorAll('.quiz-option');
+            options.forEach(opt => {
+                opt.classList.remove('correct', 'incorrect');
+                opt.style.pointerEvents = 'none';
+            });
+            
+            if (isCorrect) {
+                element.classList.add('correct');
+                element.querySelector('.option-marker').innerHTML = '<i class="fas fa-check" style="font-size: 0.7rem;"></i>';
+                showToast('إجابة صحيحة! أحسنت', 'success');
+            } else {
+                element.classList.add('incorrect');
+                element.querySelector('.option-marker').innerHTML = '<i class="fas fa-times" style="font-size: 0.7rem;"></i>';
+                options.forEach(opt => {
+                    if (opt.onclick.toString().includes('true')) {
+                        opt.classList.add('correct');
+                        opt.querySelector('.option-marker').innerHTML = '<i class="fas fa-check" style="font-size: 0.7rem;"></i>';
+                    }
+                });
+                showToast('إجابة خاطئة، حاول مرة أخرى', 'error');
+            }
+        }
+
+        // ============================================
+        // MODAL FUNCTIONS
+        // ============================================
+        function openModal(title, content) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalBody').innerHTML = content;
+            document.getElementById('contentModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('contentModal').classList.remove('active');
+        }
+
+        function addContent() {
+            closeModal();
+            showToast('تم إضافة المحتوى بنجاح', 'success');
+        }
+
+        // ============================================
+        // THEME COLORS
+        // ============================================
+        function setThemeColor(color) {
+            document.querySelectorAll('.palette-color').forEach(p => p.classList.remove('active'));
+            event.target.classList.add('active');
+            document.documentElement.style.setProperty('--accent', color);
+            showToast('تم تغيير لون السمة', 'success');
+        }
+
+        // Close modal on outside click
+        document.getElementById('contentModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
